@@ -1,0 +1,203 @@
+/* Shared styling for the Dosely pages. Palette follows the app's own look —
+   the clinical teal it uses for its accent, with green kept for the one thing
+   the app uses green for: a dose that actually got taken. */
+
+:root {
+	--orange: #07836f;
+	--flame: #0a8b8b;
+	--logged: #34c759;
+	--ink: #11161d;
+	--body: #39414c;
+	--muted: #6b7280;
+	--rule: #e3e6ea;
+	--page: #f7f8fa;
+	--card: #ffffff;
+	--link: #0a6f66;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--orange: #34b3a0;
+		--flame: #2fb3b3;
+		--logged: #30d158;
+		--ink: #f2f5f8;
+		--body: #ccd3db;
+		--muted: #929aa5;
+		--rule: #2c333c;
+		--page: #101318;
+		--card: #191d24;
+		--link: #45cfbc;
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	padding: 0 20px 72px;
+	background: var(--page);
+	color: var(--body);
+	font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	-webkit-text-size-adjust: 100%;
+}
+
+.wrap {
+	max-width: 720px;
+	margin: 0 auto;
+}
+
+header.site {
+	padding: 48px 0 8px;
+	border-bottom: 1px solid var(--rule);
+	margin-bottom: 32px;
+}
+
+/* A capsule through a ring — the same mark as the app icon. */
+.mark {
+	position: relative;
+	display: inline-block;
+	width: 56px;
+	height: 56px;
+	border-radius: 14px;
+	background: linear-gradient(135deg, #0a5c66, #109e91);
+	vertical-align: middle;
+	margin-right: 14px;
+	overflow: hidden;
+}
+
+/* The reminder ring behind the capsule. */
+.mark::before {
+	content: "";
+	position: absolute;
+	inset: 9px;
+	border-radius: 50%;
+	border: 3px solid rgba(255, 255, 255, 0.34);
+}
+
+/* The capsule, tilted and two-tone, exactly as the icon draws it. */
+.mark::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 15px;
+	height: 30px;
+	margin: -15px 0 0 -7.5px;
+	border-radius: 8px;
+	background: linear-gradient(180deg, #ffffff 0 50%, #21c9b7 50% 100%);
+	transform: rotate(-45deg);
+}
+
+h1 {
+	display: inline-block;
+	vertical-align: middle;
+	margin: 0;
+	font-size: 30px;
+	letter-spacing: -0.02em;
+	color: var(--ink);
+}
+
+h2 {
+	margin: 40px 0 12px;
+	font-size: 21px;
+	color: var(--ink);
+	letter-spacing: -0.01em;
+}
+
+h3 {
+	margin: 28px 0 6px;
+	font-size: 17px;
+	color: var(--ink);
+}
+
+p {
+	margin: 0 0 14px;
+}
+
+.lede {
+	font-size: 19px;
+	color: var(--ink);
+	margin: 20px 0 8px;
+}
+
+a {
+	color: var(--link);
+}
+
+ul {
+	padding-left: 22px;
+	margin: 0 0 16px;
+}
+
+li {
+	margin-bottom: 8px;
+}
+
+.shots {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin: 28px 0 8px;
+	justify-content: center;
+}
+
+.shots figure {
+	margin: 0;
+	text-align: center;
+	flex: 0 0 auto;
+	width: 160px;
+}
+
+.shots img {
+	width: 100%;
+	height: auto;
+	border-radius: 18px;
+	border: 1px solid var(--rule);
+}
+
+.shots figcaption {
+	font-size: 13px;
+	color: var(--muted);
+	margin-top: 8px;
+}
+
+.note {
+	background: var(--card);
+	border: 1px solid var(--rule);
+	border-left: 3px solid var(--orange);
+	border-radius: 8px;
+	padding: 14px 16px;
+	margin: 20px 0;
+}
+
+.note p:last-child {
+	margin-bottom: 0;
+}
+
+nav.sub {
+	margin-top: 14px;
+	font-size: 15px;
+}
+
+nav.sub a {
+	margin-right: 18px;
+}
+
+footer {
+	margin-top: 56px;
+	padding-top: 20px;
+	border-top: 1px solid var(--rule);
+	font-size: 14px;
+	color: var(--muted);
+}
+
+code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.9em;
+	background: var(--card);
+	border: 1px solid var(--rule);
+	border-radius: 4px;
+	padding: 1px 5px;
+}
